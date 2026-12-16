@@ -1,18 +1,70 @@
+# =================== 环境与密钥 ===================
 .env
+.env.local
+.env.*.local
+*.key
+*.pem
+*.crt
+
+# =================== Python ===================
 .venv/
+venv/
 __pycache__/
 *.py[cod]
 *$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
-ui/node_modules/
-ui/dist/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+noxfile.py
+
+# =================== Node / Frontend ===================
+node_modules/
 .vite/
-logs/
-*.log
+.npm/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnpm-store/
+dist/
+
+# =================== IDE & 编辑器 ===================
 .idea/
 *.iml
-.DS_Store
 .vscode/
+.settings/
+.project
+.classpath
 
+# =================== 系统 ===================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# =================== 日志与运行时 ===================
+logs/
+*.log
+*.pid
+*.seed
+*.pid.lock
+
+# =================== 临时文件 ===================
+*.tmp
+*.bak
+*.swp
+*~
+.trashed/
+
+# =================== 本地脚本与数据 ===================
+data/
+tmp/
+cache/

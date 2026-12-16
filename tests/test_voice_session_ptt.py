@@ -1,6 +1,7 @@
 """验证 VoiceSession 的 Push-to-Talk 录音边界和提交语义。"""
 
 import asyncio
+import contextlib
 import unittest
 from unittest.mock import patch
 
@@ -69,6 +70,12 @@ class _FakeTts:
         self.text_parts: list[str] = []
         self.commit_count = 0
         self.cancel_count = 0
+        self.reconnect_count = 0
+
+    async def reconnect(self) -> None:
+        """模拟中断后的 TTS 会话重建。"""
+
+        self.reconnect_count += 1
 
     async def append_text(self, text: str) -> None:
         """保存一个 LLM 输出分片。"""
@@ -106,6 +113,7 @@ def _make_session(
     session._utterance_audio_since_final = False
     session._utterance_flush_task = None
     session._tts_pending = False
+    session._tts_discard_until_started = False
     session._closed = False
     return session
 
@@ -214,6 +222,23 @@ class VoiceSessionPushToTalkTests(unittest.IsolatedAsyncioTestCase):
 
         self.assertEqual(session._asr.start_count, 2)
         self.assertEqual(session._asr.finish_count, 2)
+
+    async def test_interrupt_reconnects_tts_for_following_turns(self):
+        """中断已有 TTS 回答后应重建会话，后续轮次仍可继续合成语音。"""
+
+        session = _make_session()
+        session._tts_pending = True
+
+        await session.interrupt()
+
+        self.assertEqual(session._tts.cancel_count, 1)
+        self.assertEqual(session._tts.reconnect_count, 1)
+        self.assertEqual(len(session._tasks), 1)
+        self.assertTrue(session._tts_discard_until_started)
+        for task in session._tasks:
+            task.cancel()
+            with contextlib.suppress(asyncio.CancelledError):
+                await task
 
     async def test_asr_error_returns_to_ready_for_retry(self):
         """单轮 ASR 失败后应释放任务并恢复 ready，不能永久禁用录音按钮。"""

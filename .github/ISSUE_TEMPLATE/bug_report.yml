@@ -1,0 +1,63 @@
+name: Bug Report
+description: 提交一个 Bug 来帮助我们改进
+title: "[Bug]: "
+labels: ["bug"]
+assignees: ""
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 请清晰简洁地描述遇到的问题
+      placeholder: 当我……时发生了……
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 启动后端和前端
+        2. 浏览器访问 http://127.0.0.1:5173
+        3. 按下说话按钮并录音
+        4. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期行为
+      placeholder: 我期望看到……
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际行为
+      placeholder: 实际看到的是……
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: 操作系统
+      options:
+        - macOS
+        - Linux
+        - Windows
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: 浏览器及版本
+      placeholder: Chrome 128.0 / Safari 17.6 / …
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志输出（可选）
+      description: 后端控制台的错误日志或 traceback
+      render: shell
